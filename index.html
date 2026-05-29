@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Unidade Polo | IA e Desenvolvimento de Sistemas</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* top bar */
+        .top-bar {
+            background-color: #003d66;
+            color: white;
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: #e0f0ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .top-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .inscreva-btn {
+            background-color: #ff8c00;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #1e2a3e !important;
+            background: #ffb347;
+        }
+
+        .inscreva-btn:hover {
+            background: #ff9f1c;
+            text-decoration: none;
+        }
+
+        /* main header */
+        .main-header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #003d66;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #2c6e9e;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e2a3e;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #ff8c00;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(135deg, #eef2f9 0%, #ffffff 100%);
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #003d66;
+            margin-bottom: 16px;
+        }
+
+        .hero .highlight {
+            background: #ffebc2;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #c25b00;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #2c3e50;
+        }
+
+        .oferta {
+            background: #003d66;
+            color: white;
+            padding: 20px;
+            border-radius: 28px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .oferta-item {
+            font-weight: 700;
+            background: #ff8c00;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #1e2a3e;
+        }
+
+        /* seção cursos */
+        .cursos-section {
+            padding: 60px 0 40px;
+        }
+
+        .filtros {
+            background: white;
+            padding: 24px;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .filtro-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .filtro-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2c6e9e;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .filtro-group select, .filtro-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: #fefefe;
+            font-family: inherit;
+            font-weight: 500;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .filtro-group select:focus, .filtro-group input:focus {
+            border-color: #ff8c00;
+            box-shadow: 0 0 0 3px rgba(255,140,0,0.2);
+        }
+
+        .btn-brasil {
+            background: #e6f0fa;
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 700;
+            color: #003d66;
+            cursor: default;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grade-cursos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            justify-content: center;
+        }
+
+        .card-curso {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e9edf2;
+            text-align: center;
+        }
+
+        .card-curso:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,61,102,0.2);
+        }
+
+        .card-curso i {
+            font-size: 3.2rem;
+            color: #ff8c00;
+            margin-bottom: 20px;
+        }
+
+        .card-curso h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: #003d66;
+        }
+
+        .card-curso p {
+            color: #2d3e50;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .curso-desc {
+            font-size: 0.9rem;
+            color: #4a627a;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .btn-matricula {
+            background: #003d66;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        .btn-matricula:hover {
+            background: #ff8c00;
+            color: #1e2a3e;
+        }
+
+        /* PORTFÓLIO - APENAS UM BOTÃO COM SEU LINK */
+        .portfolio-section {
+            background: linear-gradient(120deg, #f9fbfd, #ffffff);
+            padding: 60px 0;
+            border-top: 2px solid #e2edf7;
+            border-bottom: 2px solid #e2edf7;
+        }
+
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .portfolio-header h2 {
+            font-size: 2.4rem;
+            color: #003d66;
+            font-weight: 800;
+        }
+
+        .portfolio-header p {
+            font-size: 1rem;
+            color: #3a5e7a;
+            max-width: 500px;
+            margin: 8px auto 0;
+        }
+
+        /* Botão centralizado do portfólio */
+        .portfolio-btn-container {
+            text-align: center;
+        }
+
+        .btn-portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #003d66;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 42px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 6px 14px rgba(0,61,102,0.3);
+        }
+
+        .btn-portfolio-link:hover {
+            background: #ff8c00;
+            color: #1e2a3e;
+            transform: scale(1.02);
+        }
+
+        .footer {
+            background: #0a2a3b;
+            color: #bbd4ec;
+            padding: 40px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-copy {
+            text-align: center;
+            padding-top: 24px;
+            font-size: 0.8rem;
+            border-top: 1px solid #2c5775;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 760px) {
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            .filtros {
+                flex-direction: column;
+            }
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .grade-cursos {
+                grid-template-columns: 1fr;
+            }
+            .btn-portfolio-link {
+                font-size: 1rem;
+                padding: 14px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Barra superior -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-links">
+            <a href="#">Cursos</a>
+            <a href="#">Pesquisa e extensão</a>
+            <a href="#">Institucional</a>
+            <a href="#">Blog</a>
+            <a href="#">Contatos</a>
+            <a href="#">Área do candidato</a>
+        </div>
+        <div>
+            <a href="#" class="inscreva-btn"><i class="fas fa-user-graduate"></i> Inscreva-se</a>
+        </div>
+    </div>
+</div>
+
+<!-- Header principal -->
+<div class="main-header">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>Unidade Polo <span> · tecnologia que transforma</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Cursos</a>
+            <a href="#">Inteligência Artificial</a>
+            <a href="#">Dev de Sistemas</a>
+            <a href="#portfolio">Portfólio</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h2>Os cursos do futuro estão aqui</h2>
+        <div class="highlight">Unidade Polo · Especialista em Tecnologia</div>
+        <div class="oferta">
+            <span><i class="fas fa-check-circle"></i> Matrícula Gratuita</span>
+            <span class="oferta-item"><i class="fas fa-gem"></i> Sem Mensalidade</span>
+            <span><i class="fas fa-certificate"></i> Certificação Reconhecida</span>
+        </div>
+        <p>Formação completa em <strong>Inteligência Artificial</strong> e <strong>Desenvolvimento de Sistemas</strong>. Estude com projetos reais e sem custos mensais.</p>
+    </div>
+</section>
+
+<!-- Seção de cursos -->
+<section class="cursos-section">
+    <div class="container">
+        <div class="filtros">
+            <div class="filtro-group">
+                <label>Tipo de Curso</label>
+                <select id="tipoCurso">
+                    <option value="todos">Todos</option>
+                    <option value="ead">EAD</option>
+                    <option value="semipresencial">Semipresencial</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Selecione seu curso</label>
+                <select id="selectCurso">
+                    <option value="todos">Todos os cursos</option>
+                    <option value="ia">Inteligência Artificial</option>
+                    <option value="dev">Desenvolvimento de Sistemas</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Estados</label>
+                <select id="estadoFiltro">
+                    <option value="todos">Todos</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PR">Paraná</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Cidade do polo</label>
+                <input type="text" id="cidadeFilter" placeholder="Digite a cidade ...">
+            </div>
+            <div class="btn-brasil">
+                <i class="fas fa-map-marker-alt"></i> BRASIL
+            </div>
+        </div>
+
+        <div class="grade-cursos" id="listaCursos"></div>
+    </div>
+</section>
+
+<!-- SEÇÃO PORTFÓLIO - BOTÃO ÚNICO COM SEU LINK -->
+<section class="portfolio-section" id="portfolio">
+    <div class="container">
+        <div class="portfolio-header">
+            <h2><i class="fas fa-folder-open"></i> Meu Portfólio</h2>
+            <p>Conheça todos os projetos, cases e trabalhos desenvolvidos</p>
+        </div>
+        <div class="portfolio-btn-container">
+            <!-- 
+                ========================================================
+                ✨ COLOQUE SEU LINK AQUI ✨
+                Substitua o "#" pelo link do seu portfólio
+                Exemplo: href="https://github.com/seuusuario"
+                ========================================================
+            -->
+            <a href="https://quadnicon.github.io/meus-links/index.html" class="btn-portfolio-link" target="_blank">
+                <i class="fas fa-arrow-right"></i> Acessar portfólio completo
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div>
+            <h3>Unidade Polo</h3>
+            <p>Cursos especializados em Inteligência Artificial e Desenvolvimento de Sistemas. Sem mensalidades.</p>
+        </div>
+        <div>
+            <strong>Contato</strong><br>
+            <i class="fas fa-phone-alt"></i> (11) 4000-1234<br>
+            <i class="fas fa-envelope"></i> contato@unidadepolo.edu.br
+        </div>
+        <div>
+            <strong>Redes</strong><br>
+            <i class="fab fa-instagram"></i> @unidadepolo.dev<br>
+            <i class="fab fa-github"></i> /unidadepolo
+        </div>
+    </div>
+    <div class="footer-copy container">
+        &copy; 2025 Unidade Polo - Formando talentos em tecnologia, sem mensalidades.
+    </div>
+</footer>
+
+<script>
+    // CURSOS: apenas Inteligência Artificial e Desenvolvimento de Sistemas
+    const cursosData = [
+        { 
+            id: 1, 
+            nome: "Inteligência Artificial", 
+            tipo: "ead", 
+            estado: "SP", 
+            cidade: "São Paulo", 
+            icone: "fa-brain",
+            descricaoLonga: "Machine Learning, Redes Neurais, NLP, Visão Computacional e projetos práticos com Python."
+        },
+        { 
+            id: 2, 
+            nome: "Desenvolvimento de Sistemas", 
+            tipo: "semipresencial", 
+            estado: "PR", 
+            cidade: "Curitiba", 
+            icone: "fa-code",
+            descricaoLonga: "Full Stack, Banco de Dados, DevOps, Cloud e metodologias ágeis. Destaque-se no mercado."
+        },
+        { 
+            id: 3, 
+            nome: "Inteligência Artificial", 
+            tipo: "semipresencial", 
+            estado: "RJ", 
+            cidade: "Rio de Janeiro", 
+            icone: "fa-brain",
+            descricaoLonga: "Machine Learning, Redes Neurais, NLP, Visão Computacional e projetos práticos com Python."
+        },
+        { 
+            id: 4, 
+            nome: "Desenvolvimento de Sistemas", 
+            tipo: "ead", 
+            estado: "MG", 
+            cidade: "Belo Horizonte", 
+            icone: "fa-code",
+            descricaoLonga: "Full Stack, Banco de Dados, DevOps, Cloud e metodologias ágeis. Destaque-se no mercado."
+        }
+    ];
+
+    function renderizarCursos() {
+        const tipo = document.getElementById("tipoCurso").value;
+        const cursoSelecionado = document.getElementById("selectCurso").value;
+        const estado = document.getElementById("estadoFiltro").value;
+        const cidadeInput = document.getElementById("cidadeFilter").value.toLowerCase();
+
+        let filtrados = cursosData.filter(curso => {
+            if (tipo !== "todos" && curso.tipo !== tipo) return false;
+            if (cursoSelecionado !== "todos") {
+                if (cursoSelecionado === "ia" && !curso.nome.includes("Inteligência Artificial")) return false;
+                if (cursoSelecionado === "dev" && !curso.nome.includes("Desenvolvimento")) return false;
+            }
+            if (estado !== "todos" && curso.estado !== estado) return false;
+            if (cidadeInput && !curso.cidade.toLowerCase().includes(cidadeInput)) return false;
+            return true;
+        });
+
+        const container = document.getElementById("listaCursos");
+        if (filtrados.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px;">Nenhum curso encontrado com esses filtros. Temos apenas IA e Desenvolvimento de Sistemas.</div>`;
+            return;
+        }
+        container.innerHTML = filtrados.map(curso => `
+            <div class="card-curso">
+                <i class="fas ${curso.icone}"></i>
+                <h3>${curso.nome}</h3>
+                <div class="curso-desc">${curso.descricaoLonga}</div>
+                <p><i class="fas fa-map-pin"></i> Polo: ${curso.cidade} - ${curso.estado} | ${curso.tipo === "ead" ? "EAD" : "Semipresencial"}</p>
+                <button class="btn-matricula" onclick="alert('Matrícula gratuita! Curso de ${curso.nome} - Sem mensalidades. Inscreva-se agora na Unidade Polo.')">Quero me inscrever <i class="fas fa-arrow-right"></i></button>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById("tipoCurso").addEventListener("change", renderizarCursos);
+    document.getElementById("selectCurso").addEventListener("change", renderizarCursos);
+    document.getElementById("estadoFiltro").addEventListener("change", renderizarCursos);
+    document.getElementById("cidadeFilter").addEventListener("input", renderizarCursos);
+    renderizarCursos();
+
+    // Scroll suave para o portfólio
+    document.querySelectorAll('.nav-links a, .top-links a').forEach(link => {
+        if(link.getAttribute('href') === '#portfolio' || link.innerText.includes('Portfólio')) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    });
+</script>
+</body>
+</html>
